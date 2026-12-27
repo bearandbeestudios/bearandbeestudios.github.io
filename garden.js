@@ -5,7 +5,19 @@ puzzles.push({zones:'0000200'+'1300000'+'3333300'+'3333004'+'3355544'+'3665444'+
 const el = id => document.getElementById(id);
 const board=el('board'), level=el('level'), popup=el('popup');
 const sprites=[[105,604],[105,721],[568,604],[221,721],[798,952],[337,1067],[221,1183]];
-let index, puzzle, state, moves, lastTap;
+const coinsPerWin=10, pawsPerToken=3;
+const walletKey='petdoku.demo.wallet';
+let wallet={coins:0,tokens:3};
+try {
+  const data=JSON.parse(sessionStorage.getItem(walletKey));
+  if(data && [data.coins,data.tokens].every(v=>Number.isSafeInteger(v)&&v>=0))wallet=data;
+} catch { /* Storage may be disabled. Keep the wallet in memory. */ }
+function updateWallet(coins,tokens){
+  wallet.coins+=coins;
+  wallet.tokens+=tokens;
+  try {sessionStorage.setItem(walletKey,JSON.stringify(wallet))} catch {}
+}
+let index, puzzle, state, lastTap;
 puzzles.forEach((p,i)=>level.add(new Option(p.given?'Bonus · Level 41':'Level '+(i+1),i)));
 function start(i){
   popup.close();
@@ -13,9 +25,8 @@ function start(i){
   puzzle=puzzles[i];
   level.value=i;
   el('number').textContent=puzzle.given?41:i+1;
-  state={tiles:Array(puzzle.zones.length).fill('hidden'),fish:3,hints:3};
+  state={tiles:Array(puzzle.zones.length).fill('hidden'),fish:3,won:false};
   for(const j of puzzle.given||[]) state.tiles[j]='found';
-  moves=[];
   lastTap=null;
   board.replaceChildren();
   board.style.setProperty('--n',puzzle.pets.length);
@@ -28,10 +39,8 @@ function start(i){
     tile.onclick=event=>{
       const time=event.timeStamp;
       if(event.detail!==0 && lastTap?.cell===j && time-lastTap.time<360){
-        state=moves.pop(); // A double tap is one undoable reveal.
         reveal(j);
       }else{
-        save();
         state.tiles[j]=state.tiles[j]==='marked'?'hidden':'marked';
         lastTap=event.detail===0?null:{cell:j,time};
         render();
@@ -45,12 +54,7 @@ function start(i){
     };
     board.append(tile);
   });
-  render('Tap to mark · Double-tap to reveal');
-}
-function save(){
-  lastTap=null;
-  moves.push({...state,tiles:state.tiles.slice()});
-  if(moves.length>100)moves.shift();
+  render('Tap for a paw · Double-tap to reveal');
 }
 function render(message){
   const n=puzzle.pets.length;
@@ -58,32 +62,48 @@ function render(message){
     const button=board.children[i];
     button.dataset.state=value;
     button.disabled=value==='found'||value==='empty';
-    button.textContent=value==='marked'?'×':value==='empty'?'·':'';
+    button.textContent='';
     button.setAttribute('aria-label','Row '+(1+Math.floor(i/n))+', column '+(1+i%n)+', region '+button.dataset.zone+', '+value);
   });
-  el('tokens').textContent=state.hints;
-  el('hint').disabled=!state.hints;
-  el('undo').disabled=!moves.length;
+  const found=state.tiles.filter(t=>t==='found').length;
+  if(found===n && !state.won){
+    state.won=true;
+    updateWallet(coinsPerWin,1);
+  }
+  el('coins').textContent=wallet.coins;
+  el('tokens').textContent=wallet.tokens;
+  el('pencil').disabled=!wallet.tokens || !safeTiles().length;
+  el('hint').disabled=!state.fish || (state.fish===1 && n-found>1);
   el('fish').setAttribute('aria-label',state.fish+' lives left');
   [...el('fish').children].forEach((f,j)=>f.classList.toggle('lost',j>=state.fish));
-  const found=state.tiles.filter(t=>t==='found').length;
   el('note').textContent=message||found+' / '+n+' cats found';
-  if(!state.fish) show('lost');
-  else if(found===n) show('won');
+  if(state.won)show('won');
+  else if(!state.fish)show('lost');
 }
-function reveal(i,hint=false){
-  save();
-  if(hint)state.hints--;
+function safeTiles(){
+  return state.tiles.map((_,i)=>i).filter(i=>state.tiles[i]==='hidden'&&!puzzle.pets.includes(i));
+}
+function pencil(){
+  lastTap=null;
+  const targets=safeTiles().slice(0,pawsPerToken);
+  if(!targets.length||!wallet.tokens)return;
+  for(const i of targets) state.tiles[i]='marked';
+  updateWallet(0,-1);
+  render(targets.length+' paw'+(targets.length===1?'':'s')+' placed · −1 token');
+}
+function reveal(i,magnifier=false){
+  lastTap=null;
+  if(state.won||!state.fish||i===undefined)return;
   const hit=puzzle.pets.includes(i);
-  if(!hit)state.fish--;
+  if(magnifier||!hit)state.fish--;
   state.tiles[i]=hit?'found':'empty';
-  render(hit?undefined:'No cat here · '+state.fish+' fish left');
+  render(magnifier?'Cat found · −1 fish':hit?undefined:'No cat here · '+state.fish+' fish left');
 }
 function show(mode){
   lastTap=null;
   const win=mode==='won', lost=mode==='lost';
   el('result').textContent=win?'All cats found!':lost?'Out of fish':'Paused';
-  el('detail').textContent=win?'Garden complete.':lost?'Try this garden again.':'One cat per row, column and color. Cats can’t touch, even diagonally. The pencil undoes a move. The magnifier uses a hint.';
+  el('detail').textContent=win?'+'+coinsPerWin+' coins and +1 token!':lost?'Try this garden again.':'One cat per row, column and color. Cats can’t touch, even diagonally. Pencil paws cost 1 token. Finding a cat with the magnifier costs 1 fish.';
   el('next').textContent=win?(index===10?'Play again':index===9?'Play bonus level':'Next level'):lost?'Try again':'Resume';
   el('retry').hidden=lost;
   el('next').onclick=()=>win?start((index+1)%puzzles.length):lost?start(index):popup.close();
@@ -92,7 +112,7 @@ function show(mode){
 }
 el('pause').onclick=()=>show('pause');
 el('retry').onclick=()=>start(index);
-el('undo').onclick=()=>{lastTap=null;state=moves.pop();render()};
+el('pencil').onclick=pencil;
 el('hint').onclick=()=>reveal(puzzle.pets.find(i=>state.tiles[i]!=='found'),true);
 el('letters').onchange=e=>board.classList.toggle('letters',e.target.checked);
 level.onchange=()=>start(Number(level.value));

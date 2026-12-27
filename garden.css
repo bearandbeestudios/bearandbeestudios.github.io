@@ -9,7 +9,7 @@ button,select{font:bold 16px system-ui;color:var(--green);border:0;border-radius
 .panel{position:relative;container-type:inline-size;aspect-ratio:1/2;background:#edce98 url(/petdoku-game.webp) center/cover;border-radius:26px;box-shadow:0 10px 36px #52311835;user-select:none;-webkit-user-select:none;color:#51311c;font-weight:bold}
 .panel>button{position:absolute;background:transparent;padding:0;border-radius:50%;width:15%;height:7.6%;top:76%}
 #pause{left:5%;top:8.8%;width:11%;height:5.5%;border-radius:28%}
-#undo{left:28.8%}#hint{left:56%}
+#pencil{left:28.8%}#hint{left:56%}
 .panel>button:active{background:#fff6}.panel>button:disabled{cursor:default}
 #number,#tokens{position:absolute;top:11.2%;width:14%;height:2.65%;left:26.5%;display:grid;place-items:center;background:linear-gradient(#fce6bd,#fee8c2);font:800 5.5cqw/1 system-ui;border-radius:30%}
 #tokens{left:59%;width:13.6%}
@@ -31,3 +31,14 @@ dialog::backdrop{background:#24170d77}dialog button{margin:4px;background:#fffaf
 .intro{width:min(90%,420px)}.identity{margin-bottom:12px}.identity img{width:52px}.intro>p{font-size:16px}
 .header-inner{padding-block:8px;gap:6px}.brand img{width:40px}nav{gap:16px}
 }
+
+#coins{position:absolute;top:16.45%;left:7%;height:4%;padding:0 3%;display:flex;align-items:center;gap:1.3cqw;background:linear-gradient(#fff7df,#ffe5b8);border-radius:2.5cqw;box-shadow:0 .35cqw .35cqw #67300c60;font-size:4cqw}
+#coins:before{content:"★";display:grid;place-items:center;width:5cqw;height:5cqw;border-radius:50%;background:linear-gradient(#ffef82,#ffae0c);border:.35cqw solid #e59518;color:#a7550a;font-size:3.4cqw;line-height:1}
+#board button:is([data-state=marked],[data-state=empty]):after{
+ content:"";position:absolute;inset:16%;background:#542c25cc;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='14' cy='48' rx='13' ry='16' transform='rotate(-27 14 48)'/%3E%3Cellipse cx='35' cy='26' rx='13' ry='18' transform='rotate(-12 35 26)'/%3E%3Cellipse cx='65' cy='26' rx='13' ry='18' transform='rotate(12 65 26)'/%3E%3Cellipse cx='86' cy='48' rx='13' ry='16' transform='rotate(27 86 48)'/%3E%3Cpath d='M50 46 C38 46 18 69 18 81 Q18 96 36 91 Q50 87 64 91 Q82 96 82 81 C82 69 62 46 50 46Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#board button:is([data-zone=A],[data-zone=D],[data-zone=C])[data-state=marked]:after{background:linear-gradient(#fffae9,#ffdfa9)}
+#board button[data-state=marked]:active{transform:scale(.97)}
+#pencil:disabled,#hint:disabled{background:#43270c55}
+.panel>button{-webkit-tap-highlight-color:transparent}
