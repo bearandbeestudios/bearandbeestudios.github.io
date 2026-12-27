@@ -59,3 +59,13 @@ dialog::backdrop{background:#24170d77}dialog button{margin:4px;background:#fffaf
 .picker{margin:16px 0 6px}
 #level{max-width:80%}
 #progress{font-size:15px;color:var(--muted)}
+
+/* Extra garden colors for the largest boards. */
+#board button:is([data-zone=H],[data-zone=I],[data-zone=J]):not([data-state=empty]){
+ background-blend-mode:luminosity;
+}
+#board button[data-zone=H]:not([data-state=empty]){background-color:#00c8a9}
+#board button[data-zone=I]:not([data-state=empty]){background-color:#ff8213}
+#board button[data-zone=J]:not([data-state=empty]){background-color:#74839a}
+#board button[data-zone=I]:not([data-state=empty]){background-position:11.51% 37.24%}
+#level{min-width:0;max-width:82%;font-size:15px}
