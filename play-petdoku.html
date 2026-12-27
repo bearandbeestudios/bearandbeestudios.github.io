@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Play ten garden puzzles and a bonus Level 41 in your browser."><meta name="theme-color" content="#fcf5e8"><title>Play PetDoku | Bear &amp; Bee Studios</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/garden.css?v=4"><script defer src="/garden.js?v=4"></script><link rel="icon" type="image/webp" href="/studio-logo.webp"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Play ten garden puzzles and a bonus Level 41 in your browser."><meta name="theme-color" content="#fcf5e8"><title>Play PetDoku | Bear &amp; Bee Studios</title><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/garden.css?v=5"><script defer src="/garden.js?v=5"></script><link rel="icon" type="image/webp" href="/studio-logo.webp"></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap header-inner"><a class="brand" href="/"><img src="/studio-logo.webp" alt="" width="54" height="54"><span>Bear &amp; Bee<small>STUDIOS</small></span></a><nav aria-label="Main navigation"><a href="/">Studio</a><a href="/#games">Our games</a><a href="/support.html">Support</a></nav></div></header>
 <main id="main" class="wrap play">
 <section class="intro">
 <div class="identity"><img src="/petdoku-icon.webp" width="76" height="76" alt=""><div><p class="tag">Garden demo</p><h1>PetDoku</h1></div></div>
 <p><b>Tap</b> to place or clear a paw.<br><b>Double-tap</b> to reveal a cat.</p>
-<details id="help"><summary>Game guide</summary>
+<div class="rules" aria-label="PetDoku rules">
+<figure><span></span><figcaption>One cat per color</figcaption></figure>
+<figure><span></span><figcaption>One per row &amp; column</figcaption></figure>
+<figure><span></span><figcaption>No touching, even diagonally</figcaption></figure>
+</div>
+<details id="help"><summary>Controls and hints</summary>
 <p>Find one cat in each row, column and colored region. Cats never touch, even diagonally. Each miss costs a fish. Try again if you run out.</p>
 <p><b>Swipe</b> across tiles to place several paws. Start on a paw to clear marks instead. Double-tap the same tile within 280 ms to find a cat. On a keyboard, use Space to mark and Enter to reveal.</p>
 <p><b>Mark Hint</b> uses one paw token to confirm one empty tile. A ringed paw from a hint or a wrong find stays in place.</p>
@@ -13,10 +18,23 @@
 <p>Each puzzle starts at 1,000 points. Each hint costs 10 points. Win to earn one paw token in this tab.</p>
 <label><input id="letters" type="checkbox"> Show region letters</label>
 </details>
-<label class="picker">Choose a puzzle <select id="level"></select></label>
+<label class="picker">Level <select id="level" aria-describedby="progress"></select></label>
+<p id="progress"></p>
 <a href="/petdoku.html" class="text-link">About PetDoku →</a>
 </section>
 <section class="panel" aria-label="PetDoku game">
+<button id="guideButton" aria-haspopup="dialog">Game guide</button>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle">Game guide</h2><div class="rules" aria-label="PetDoku rules">
+<figure><span></span><figcaption>One cat per color</figcaption></figure>
+<figure><span></span><figcaption>One per row &amp; column</figcaption></figure>
+<figure><span></span><figcaption>No touching, even diagonally</figcaption></figure>
+</div>
+
+<p>Tap to place or clear a paw. Swipe to mark several tiles, or start on a paw to clear them. Ringed paws stay in place.</p>
+<p>Double-tap to find a cat. A wrong guess costs one of your three fish.</p>
+<p>The pencil confirms one empty tile for one token. The magnifier reveals a cat for one fish. Each hint costs 10 points.</p>
+<form method="dialog"><button autofocus>Back to game</button></form></dialog>
 <button id="pause" aria-label="Pause game"></button>
 <span id="number"></span><span id="tokens"></span>
 

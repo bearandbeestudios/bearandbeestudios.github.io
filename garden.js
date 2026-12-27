@@ -19,7 +19,44 @@ try {
 let gesture;
 let index, puzzle, state, lastTap;
 puzzles.forEach((p,i)=>level.add(new Option(p.given?'Bonus · Level 41':'Level '+(i+1),i)));
+// The number of consecutive wins is also the index of the next playable level.
+const progressKey='petdoku.demo.completed.v1';
+function savedProgress(){
+  try{
+    const count=Number(localStorage.getItem(progressKey));
+    if(Number.isInteger(count)&&count>=0&&count<=puzzles.length)return count;
+  }catch{}
+  return 0;
+}
+let completed=savedProgress();
+function updatePicker(){
+  for(const [i,option] of Array.from(level.options).entries()){
+    const title=puzzles[i].given?'Bonus · Level 41':'Level '+(i+1);
+    option.disabled=i>completed;
+    option.textContent=title+(option.disabled?' · Locked':i<completed?' ✓':'');
+  }
+  el('progress').textContent=completed===puzzles.length?'All levels complete. Replay any puzzle.':
+    'Complete Level '+(completed===10?41:completed+1)+(completed===10?' to finish the demo.':completed===9?' to unlock the bonus.':' to unlock Level '+(completed+2)+'.');
+}
+window.addEventListener('storage',event=>{
+  if(event.key===progressKey){
+    completed=Math.max(completed,savedProgress());
+    updatePicker();
+  }
+});
+function recordWin(){
+  completed=Math.max(completed,savedProgress());
+  if(index===completed){
+    completed++;
+    try{localStorage.setItem(progressKey,String(completed))}catch{}
+  }
+  updatePicker();
+}
 function start(i){
+  if(!Number.isInteger(i)||i<0||i>=puzzles.length||i>completed){
+    level.value=index;
+    return;
+  }
   popup.close();
   index=i;
   puzzle=puzzles[i];
@@ -67,6 +104,7 @@ function render(message){
   const found=state.tiles.filter(t=>t==='found').length;
   if(found===n && !state.won){
     state.won=true;
+    recordWin();
     changeTokens(1);
   }
   el('tokens').textContent=tokens;
@@ -213,4 +251,11 @@ el('pencil').onclick=()=>hint(false);
 el('hint').onclick=()=>hint(true);
 el('letters').onchange=e=>board.classList.toggle('letters',e.target.checked);
 level.onchange=()=>start(Number(level.value));
-start(location.hash === "#level-41" ? 10 : 0);
+updatePicker();
+const resume=Math.min(completed,puzzles.length-1);
+start(location.hash==='#level-41' && completed>=10 ? 10 : resume);
+el('guideButton').onclick=()=>{
+  gesture=null;
+  lastTap=null;
+  el('guide').showModal();
+};

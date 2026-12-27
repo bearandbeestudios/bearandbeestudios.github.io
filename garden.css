@@ -44,3 +44,18 @@ dialog::backdrop{background:#24170d77}dialog button{margin:4px;background:#fffaf
 #board button[data-state=marked]:active{transform:scale(.97)}
 #pencil:disabled,#hint:disabled{background:#43270c55}
 .panel>button{-webkit-tap-highlight-color:transparent}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin:16px 0 22px}
+.rules figure{margin:0;font-size:clamp(13px,1.5vw,16px);line-height:1.25;font-weight:700;text-align:center}
+.rules span{display:block;aspect-ratio:1;max-width:128px;margin:0 auto 8px;background:url(/petdoku-guide.webp) 12.82% 39.62%/465.15% auto;border-radius:12%}
+.rules figure:nth-child(2) span{background-position-x:50%}
+.rules figure:nth-child(3) span{background-position-x:87.2%}
+.panel #guideButton{left:6%;top:16.4%;width:31%;height:5.1%;background:linear-gradient(#fff6e6,#ffdda3);color:#57311a;box-shadow:0 .55cqw .25cqw #ad632c;border-radius:3cqw;font-size:3.8cqw}
+#guide{width:min(94vw,514px);max-width:94vw;max-height:90svh;padding:clamp(12px,3vw,26px);text-align:left}
+#guide h2,#guide form{text-align:center}
+#guide p{line-height:1.45;margin-bottom:12px}
+#guide button{background:var(--green);color:white}
+#guide form{position:sticky;bottom:0;background:#fff0ce}
+.picker{margin:16px 0 6px}
+#level{max-width:80%}
+#progress{font-size:15px;color:var(--muted)}
