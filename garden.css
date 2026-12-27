@@ -1,28 +1,33 @@
-.play{display:grid;grid-template-columns: .87fr 1fr;gap:6%;align-items:center;max-width:1020px;padding-block:48px 68px}
-.identity,.meter,.tools,.feedback{display:flex;align-items:center;gap:12px}
-.identity{margin-bottom:24px;gap:20px}.identity img{border-radius:24%;box-shadow:0 6px 16px #4e391c26}
-.identity h1{font-size:clamp(34px,5vw,66px);margin:0}.identity .tag{margin:0}
-.intro{font-size:20px}.tips,.intro a{font-size:16px;color:var(--green)}
-.panel{padding:clamp(12px,2vw,24px);background:#fffdf5;border:1px solid #dfd1b7;border-radius:26px;box-shadow:0 12px 28px #65482214}
-.meter,.feedback{justify-content:space-between;color:var(--green);font-size:15px}
-button,select{cursor:pointer;font:700 15px system-ui;color:var(--green);background:#eef1df;border:0;border-radius:12px;min-height:44px;padding:0 12px;touch-action:manipulation}
-button:focus-visible,select:focus-visible{outline:3px solid #1a3888;outline-offset:2px;z-index:1}
-button:disabled{opacity:.5;cursor:default}
-#board{display:grid;grid-template-columns:repeat(var(--n),1fr);background:#70462e;border:6px solid #dbac71;border-radius:18px;gap:3px;padding:4px;margin:14px 0;box-shadow:0 3px #a87140}
-#board button{aspect-ratio:1;position:relative;padding:0;min-height:0;min-width:0;font-size:clamp(20px,4vw,34px);background:var(--color);color:#513527;box-shadow:inset 0 3px #ffffff78,inset 0 -4px #6a351b26;border-radius:15%}
-#board button:before{content:attr(data-zone);position:absolute;top:4%;left:10%;font-size:11px}
-#board button:disabled{opacity:1}
-#board button[data-state=found]{background:radial-gradient(white,#ffed99)}
-#board button[data-state=empty]{filter:saturate(.45)}
-.tools{gap:6px}.tools button{flex:1;padding:0 2px}
-button[aria-pressed=true],#next{background:var(--green);color:white}
-.feedback{line-height:1.35;min-height:50px;margin-top:10px}
-#next{flex-shrink:0}
-@media(hover:hover){button:enabled:hover{filter:brightness(.94)}}
+.play{display:grid;grid-template-columns:1fr min(45vw,440px,max(330px,46svh));align-items:center;gap:6%;max-width:960px;padding-block:30px 50px}
+.identity,.picker{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.identity img{border-radius:24%}.identity h1{font-size:clamp(36px,5vw,64px);margin:0}.identity p{margin:0}
+.intro>p{font-size:20px}summary,.picker{font-weight:bold;color:var(--green)}
+details{margin:16px 0}summary,button,select{cursor:pointer}
+details p{margin:10px 0}
+button,select{font:bold 16px system-ui;color:var(--green);border:0;border-radius:14px;background:#e9ebd6;padding:12px;touch-action:manipulation}
+:focus-visible{outline:3px solid #2041a6;outline-offset:2px;z-index:2}
+.panel{position:relative;container-type:inline-size;aspect-ratio:1/2;background:#edce98 url(/petdoku-game.webp) center/cover;border-radius:26px;box-shadow:0 10px 36px #52311835;user-select:none;-webkit-user-select:none;color:#51311c;font-weight:bold}
+.panel>button{position:absolute;background:transparent;padding:0;border-radius:50%;width:15%;height:7.6%;top:76%}
+#pause{left:5%;top:8.8%;width:11%;height:5.5%;border-radius:28%}
+#undo{left:28.8%}#hint{left:56%}
+.panel>button:active{background:#fff6}.panel>button:disabled{cursor:default}
+#number,#tokens{position:absolute;top:11.2%;width:14%;height:2.65%;left:26.5%;display:grid;place-items:center;background:linear-gradient(#fce6bd,#fee8c2);font:800 5.5cqw/1 system-ui;border-radius:30%}
+#tokens{left:59%;width:13.6%}
+#fish{position:absolute;top:17%;left:68%;width:23.5%;height:3%;display:flex}
+#fish i{flex:1;border-radius:30%}#fish .lost{background:#ffeabeeb}
+#board{position:absolute;top:29.36%;left:9.98%;width:79.3%;aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),1fr);background:#472d21;gap:.28cqw;padding:.25cqw;border-radius:5.5%;overflow:hidden}
+#board button{position:relative;padding:0;border-radius:19%;background:#603724 url(/petdoku-game.webp) var(--xy)/914.2857% 1828.5714% no-repeat;min-width:0;min-height:0;aspect-ratio:1;color:#582b20;font:900 calc(43cqw / var(--n))/1 system-ui;-webkit-tap-highlight-color:transparent}
+#board button:focus-visible{outline-offset:-4px}
+#board button:disabled{cursor:default}
+#board button[data-state=empty]{filter:brightness(.73)}
+#board button[data-state=found]:after{content:"";position:absolute;inset:3%;background:url(/petdoku-game.webp) 87.36% 43.28% / 948.15% 1896.3%;clip-path:polygon(2% 60%,7% 17%,15% 5%,24% 7%,37% 18%,64% 18%,81% 4%,91% 7%,96% 23%,99% 61%,94% 77%,80% 92%,54% 99%,31% 96%,12% 85%)}
+#board.letters button:before{content:attr(data-zone);position:absolute;top:5%;left:9%;font:700 2.5cqw system-ui}
+#note{position:absolute;top:86%;left:7%;width:86%;text-align:center;font-size:3.7cqw;background:#fff0cfe8;border-radius:20px;padding:1.5%;line-height:1.3}
+dialog{border:5px solid #ad6026;border-radius:24px;background:#fff0ce;text-align:center;color:var(--ink);max-width:min(90vw,370px)}
+dialog::backdrop{background:#24170d77}dialog button{margin:4px;background:#fffaf0}#next{background:var(--green);color:white}
 @media(max-width:780px){
-.play{display:flex;flex-direction:column;align-items:stretch;gap:12px;max-width:480px;padding-block:18px 38px}
-.intro{font-size:15px}.identity{gap:12px;margin-bottom:10px}.identity img{width:54px}.intro p{margin-bottom:6px}.tips{font-size:14px}.intro a{display:none}
-.header-inner{padding-block:9px;gap:8px}.brand img{width:38px}nav{gap:18px}
-#board{gap:2px;padding:2px;border-width:4px}#board button:before{font-size:11px}
+.play{display:flex;flex-direction:column;gap:16px;width:100%;padding:0 0 22px}
+.panel{order:-1;width:min(100%,max(328px,49svh));border-radius:0}
+.intro{width:min(90%,420px)}.identity{margin-bottom:12px}.identity img{width:52px}.intro>p{font-size:16px}
+.header-inner{padding-block:8px;gap:6px}.brand img{width:40px}nav{gap:16px}
 }
-@media(max-width:370px){.meter,.feedback,button,select{font-size:13px}.panel{padding:9px}}
